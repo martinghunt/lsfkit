@@ -64,7 +64,7 @@ func newOstatsCommand() *cobra.Command {
 	flags := command.Flags()
 	flags.StringVarP(&options.outfile, "outfile", "o", "-", "output file (- for stdout)")
 	flags.StringVar(&options.outfmt, "outfmt", "table", "output format: json, table, tsv, ttable, or ttsv")
-	flags.StringVar(&options.timeUnit, "time-units", "h", "time units: s, m, or h")
+	flags.StringVarP(&options.timeUnit, "time-units", "t", "h", "time units: s, m, or h")
 	flags.BoolVarP(&options.all, "all-columns", "a", false, "output all columns")
 	flags.BoolVarP(&options.fails, "fails", "f", false, "output only failed jobs (ignored with --summary)")
 	flags.BoolVarP(&options.includeNoData, "include-no-data", "n", false, "include a placeholder row for files without LSF job data")

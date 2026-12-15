@@ -263,7 +263,7 @@ an array of objects with the selected columns as keys, numeric statistics as
 numbers, and missing statistics as `null`. Summary objects contain `exit_code`
 and `count`; `No_data` identifies files or notifications without usable data.
 
-`--time-units` accepts `s`, `m`, or `h` and defaults to `h`. `--all-columns`
+`--time-units` (`-t`) accepts `s`, `m`, or `h` and defaults to `h`. `--all-columns`
 also includes process and thread counts, timestamps, execution host, user,
 working directory, and job name. `ostats` safely handles output files whose
 last LSF notification is incomplete, including files to which a later rerun

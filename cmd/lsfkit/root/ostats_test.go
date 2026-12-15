@@ -124,7 +124,7 @@ func TestOstatsJSONAllColumnsAndNoData(t *testing.T) {
 	if err := os.WriteFile(filename, []byte(contents), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	output, err := executeCommand(t, "ostats", "--outfmt", "json", "--all-columns", "--fails", "-n", "--time-units", "m", filename)
+	output, err := executeCommand(t, "ostats", "--outfmt", "json", "--all-columns", "--fails", "-n", "-t", "m", filename)
 	if err != nil {
 		t.Fatal(err)
 	}
