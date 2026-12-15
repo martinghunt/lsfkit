@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `lsfkit array --indices` and `--indices-file` to run only selected lines, such as `1,2,3,5-10`, for example to rerun failed array elements.
 
 ### Changed
+- Add `-n` as a short form of `lsfkit ostats --include-no-data`.
 - List commands in main help in usage order: `run`, `ostats`, `array`, `batch`, `update`, `help`, `completion`.
 
 ## [0.6.0] - 2026-10-20

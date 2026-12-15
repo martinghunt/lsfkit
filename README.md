@@ -239,7 +239,7 @@ lsfkit ostats --time-units m --all-columns *.o
 lsfkit ostats --fails *.o
 
 # Retain a placeholder row for output files with no LSF notification.
-lsfkit ostats --include-no-data *.o
+lsfkit ostats --include-no-data *.o   # or -n
 
 # Summarize exit codes instead of printing one row per job. --fails is
 # ignored here: the summary always covers every exit code.
