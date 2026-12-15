@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
 ### Added
 - Add `lsfkit array --indices` and `--indices-file` to run only selected lines, such as `1,2,3,5-10`, for example to rerun failed array elements.
 
@@ -53,7 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release `v0.1.0`, before changelog tracking started in this file.
 
-[Unreleased]: https://github.com/martinghunt/lsfkit/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/martinghunt/lsfkit/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/martinghunt/lsfkit/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/martinghunt/lsfkit/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/martinghunt/lsfkit/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/martinghunt/lsfkit/compare/v0.3.0...v0.4.0
