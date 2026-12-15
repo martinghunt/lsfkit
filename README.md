@@ -201,6 +201,26 @@ shell syntax such as quotes, pipes, and redirection works. Commands must each
 fit on one physical line. Each array element writes its selected line to its
 standard-output log before running it.
 
+To run only some lines, for example to rerun failed elements, give their
+indices with `--indices` or `--indices-file`. Indices are line numbers in the
+commands file, using the same form as an LSF array: single numbers and
+inclusive ranges, such as `1,2,3,5-10`.
+
+```bash
+lsfkit array --memory-units MB --indices 3,17,40-45 2 map commands.txt
+
+# failed.txt lists indices or ranges separated by commas, spaces, or newlines.
+# Lines starting with # are ignored.
+lsfkit array --memory-units MB --indices-file failed.txt 2 map commands.txt
+```
+
+Each element keeps its original index, so it runs the same command line and
+writes to the same `map.N.o` and `map.N.e` logs. LSF appends to existing logs,
+and `ostats` reports each run as a separate notification. Duplicate indices are
+removed and consecutive ones merged into ranges. Every index must be between 1
+and the number of lines in the commands file. The two options cannot be used
+together.
+
 ### Read output statistics with `ostats`
 
 `ostats` reads the LSF notification blocks in one or more output files and

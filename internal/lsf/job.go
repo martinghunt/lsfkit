@@ -31,8 +31,12 @@ type Job struct {
 	ArrayStart  int
 	ArrayEnd    int
 	ArrayLimit  int
-	ArrayOut    string
-	ArrayErr    string
+	// ArrayIndices, when set, replaces the ArrayStart-ArrayEnd range in the
+	// job name with an LSF index list such as "1,3,5-10". ArrayStart and
+	// ArrayEnd must still be set to its smallest and largest indices.
+	ArrayIndices string
+	ArrayOut     string
+	ArrayErr     string
 	// DisableIndexReplacement preserves command arguments containing INDEX.
 	// It is useful for array launchers which read LSB_JOBINDEX themselves.
 	DisableIndexReplacement bool
@@ -96,7 +100,11 @@ func (j Job) Args() ([]string, error) {
 	jobName := j.Name
 	if j.ArrayStart > 0 {
 		args = append(args, "-o", arrayOut, "-e", arrayErr)
-		jobName = fmt.Sprintf("%s[%d-%d]%%%d", j.Name, j.ArrayStart, j.ArrayEnd, j.ArrayLimit)
+		indices := j.ArrayIndices
+		if indices == "" {
+			indices = fmt.Sprintf("%d-%d", j.ArrayStart, j.ArrayEnd)
+		}
+		jobName = fmt.Sprintf("%s[%s]%%%d", j.Name, indices, j.ArrayLimit)
 	} else if !j.Interactive || outputSpecified {
 		args = append(args, "-o", j.Out, "-e", j.Err)
 	}
@@ -135,6 +143,9 @@ func (j Job) validate() error {
 	}
 	if j.Interactive && j.ArrayStart != 0 {
 		return fmt.Errorf("--interactive cannot be used with a job array")
+	}
+	if j.ArrayStart == 0 && j.ArrayIndices != "" {
+		return fmt.Errorf("array indices require a job array")
 	}
 	if j.ArrayStart == 0 && (j.ArrayOut != "" || j.ArrayErr != "") {
 		return fmt.Errorf("array log paths require a job array")
